@@ -92,8 +92,8 @@ function Resume() {
         <Image
           src="/resume-page.webp"
           loading="eager"
-          width={1485}
-          height={2100}
+          width={1632}
+          height={2112}
           alt={'One-page résumé of ' + p.name + '. Open the PDF above for selectable text.'}
         />
       </div>

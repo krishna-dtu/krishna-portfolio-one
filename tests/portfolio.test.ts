@@ -5,11 +5,11 @@ import { createHash } from 'node:crypto';
 import { profile } from '@/data/profile';
 import { projects, selectProjects } from '@/data/projects';
 
-test('The served PDF is the revised one-page résumé', () => {
+test('The served PDF matches the original uploaded résumé', () => {
   const file = readFileSync('public' + profile.resume);
   assert.equal(
     createHash('sha256').update(file).digest('hex'),
-    'ee0d59c9fd6f1b2606f6e17d9ddfdcdaddf0dc73714bae58908078d8ca46cdab',
+    '0f5b39fe3ad3fd8366e10c5678b23b465488c6d5c024685ac14ae967ab50a055',
   );
 });
 test('Profile, demo and all three architecture descriptions stay consistent', () => {
