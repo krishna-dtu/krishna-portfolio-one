@@ -1,0 +1,1035 @@
+@import 'tailwindcss';
+@source "../components";
+@source "../app";
+
+:root {
+  --paper: #fcfbf7;
+  --ink: #191a1d;
+  --text: #37393f;
+  --muted: #595d65;
+  --line: #d6d5cd;
+  --blue: #2049c9;
+  --header: 5.8rem;
+  --pad: clamp(1.3rem, 7.8vw, 8rem);
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header);
+  scroll-behavior: smooth;
+}
+body {
+  font:
+    400 1rem/1.55 var(--sans),
+    Arial,
+    sans-serif;
+  letter-spacing: -0.014em;
+}
+body:before {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  opacity: 0.037;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.92' filter='url(%23paper)'/%3E%3C/svg%3E");
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+html {
+  scrollbar-gutter: stable;
+}
+::selection {
+  background: #d7e1fe;
+  color: #152b78;
+}
+a,
+button,
+summary {
+  touch-action: manipulation;
+  cursor: pointer;
+  transition:
+    color 0.18s,
+    background-color 0.18s;
+}
+a:hover,
+button:hover,
+summary:hover {
+  color: var(--blue);
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+h1,
+h2,
+.project h3,
+.reading h3,
+.lineTitle h3 {
+  font-family: var(--serif), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+h1 {
+  font-size: clamp(3.2rem, 5.25vw, 4.65rem);
+}
+h2 {
+  font-size: clamp(2.25rem, 3.35vw, 2.9rem);
+}
+.frame {
+  width: min(calc(100% - 2 * var(--pad)), 71rem);
+  margin-inline: auto;
+}
+.skip {
+  display: block;
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  transform: translateY(-200%);
+  background: var(--ink);
+  color: white;
+  padding: 1rem;
+  z-index: 60;
+}
+.skip:focus {
+  transform: none;
+}
+.siteHeader {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--paper);
+  transition: box-shadow 0.2s;
+}
+.siteHeader.scrolled {
+  box-shadow: 0 1px #14131018;
+}
+.headInner,
+.headActions,
+.desktopNav,
+.socials,
+.socials a,
+.textLink,
+.pill,
+.circle,
+.menuToggle,
+.studyLinks {
+  display: flex;
+  align-items: center;
+}
+.headInner {
+  height: var(--header);
+  justify-content: space-between;
+  gap: clamp(1.5rem, 3.3vw, 3.3rem);
+}
+.desktopNav {
+  gap: clamp(1.5rem, 2.8vw, 2.65rem);
+  margin-left: auto;
+  font-weight: 500;
+}
+.desktopNav a {
+  position: relative;
+  padding: 0.85rem 0;
+}
+.desktopNav a[aria-current],
+.menuNav a[aria-current] {
+  color: var(--blue);
+}
+.desktopNav a::after {
+  content: '';
+  position: absolute;
+  bottom: 0.56rem;
+  height: 2px;
+  background: var(--blue);
+  left: 0;
+  right: 0;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.23s;
+}
+.desktopNav a:is(:hover, [aria-current])::after {
+  transform: scaleX(1);
+}
+.mark {
+  position: relative;
+  display: inline-flex;
+  white-space: nowrap;
+  font:
+    700 2.18rem/1 var(--hand),
+    cursive;
+  transform: rotate(-5deg);
+  letter-spacing: -0.046em;
+}
+.mark svg {
+  position: absolute;
+  left: 4%;
+  bottom: -0.41rem;
+  width: 96%;
+  color: var(--blue);
+}
+.pill,
+.textLink,
+.circle,
+.menuToggle {
+  min-height: 44px;
+  justify-content: center;
+  gap: 0.55rem;
+  font-size: 0.97rem;
+  font-weight: 520;
+  width: fit-content;
+}
+.pill {
+  border-radius: 0.5rem;
+  padding: 0.69rem 1.18rem;
+}
+.solid {
+  color: white;
+  background: var(--blue);
+}
+.solid:hover {
+  background: #153496;
+  color: white;
+}
+.circle,
+.menuToggle {
+  width: 44px;
+}
+.menuToggle {
+  display: none;
+}
+/* Introduction */
+.opening {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: center;
+  gap: 3.5%;
+  padding-block: clamp(2.8rem, 4.5vw, 4rem) clamp(4.1rem, 6.4vw, 6.4rem);
+}
+.intro h1 {
+  letter-spacing: -0.062em;
+  margin-bottom: 2.22rem;
+  line-height: 1.04;
+}
+.intro em {
+  position: relative;
+  white-space: nowrap;
+  color: var(--blue);
+  letter-spacing: -0.06em;
+}
+.intro h1 svg {
+  position: absolute;
+  width: 103%;
+  bottom: -0.085em;
+  left: 0;
+  overflow: visible;
+  transform-origin: left;
+  animation: stroke 0.65s 0.1s ease-out backwards;
+}
+@keyframes stroke {
+  from {
+    clip-path: inset(-5% 100% -5% -5%);
+  }
+  to {
+    clip-path: inset(-5% -5% -5% -5%);
+  }
+}
+.intro p,
+.studyHero p,
+.prose > p,
+.reading p,
+.contactDetails > p {
+  font-size: clamp(1.075rem, 1.45vw, 1.23rem);
+  line-height: 1.57;
+  color: var(--text);
+  letter-spacing: -0.018em;
+}
+.intro p {
+  max-width: 26em;
+  text-wrap: pretty;
+}
+.intro p + p {
+  margin-top: 0.95rem;
+}
+.intro strong {
+  font-weight: 580;
+  color: var(--ink);
+}
+.socials {
+  gap: 1.85rem;
+  flex-wrap: wrap;
+}
+.socials a {
+  min-height: 44px;
+  gap: 0.5rem;
+  font-weight: 530;
+}
+.intro .socials {
+  margin-top: 1.6rem;
+}
+.portrait {
+  mix-blend-mode: multiply;
+}
+.portrait img {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+/* Illustrated project index */
+.work {
+  scroll-margin-top: 2.25rem;
+  padding-bottom: clamp(4rem, 7.5vw, 7rem);
+}
+.workHead {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2.2rem;
+}
+.workHead h2 {
+  position: relative;
+  width: fit-content;
+  white-space: nowrap;
+}
+.workHead h2 svg {
+  position: absolute;
+  top: -0.16em;
+  right: -0.6em;
+  width: 0.56em;
+  color: var(--blue);
+}
+.workHead .rule {
+  height: 1px;
+  flex: 1;
+  background: var(--line);
+  margin-left: 1rem;
+}
+.workHead button,
+.filterOptions,
+.search,
+.filters:not([hidden]),
+.lineTitle,
+.skillList summary,
+.step button,
+.nextStudy,
+.projectLinks {
+  display: flex;
+  align-items: center;
+}
+.workHead button {
+  min-height: 44px;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+.filters:not([hidden]) {
+  justify-content: space-between;
+  gap: 1rem;
+  margin: -0.6rem 0 2rem;
+  flex-wrap: wrap;
+}
+.filterOptions {
+  gap: 1.5rem;
+}
+.filterOptions button {
+  min-height: 44px;
+}
+.filterOptions button[aria-pressed='true'],
+.noResults button {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.search {
+  border-bottom: 1px solid var(--line);
+  gap: 0.6rem;
+}
+.search:focus-within {
+  border-color: var(--blue);
+}
+.search input {
+  min-width: 0;
+  min-height: 44px;
+  outline: none;
+}
+.noResults {
+  padding-block: 3rem;
+  font-size: 1.15rem;
+}
+.workList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.35rem, 2.2vw, 2.15rem);
+}
+.project {
+  display: flex;
+  flex-direction: column;
+}
+.projectTitle {
+  display: block;
+}
+.cover {
+  aspect-ratio: 1.82;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  isolation: isolate;
+}
+.cover > div {
+  width: 100%;
+  height: 100%;
+  background: url('/work/prints.webp') 50% 0.4% / 100% auto no-repeat;
+  transition: transform 0.45s cubic-bezier(0.15, 0.67, 0.39, 1);
+}
+.cover.ledger > div {
+  background-position-y: 50%;
+}
+.cover.voice > div {
+  background-position-y: 99.6%;
+}
+.projectTitle:is(:hover, :focus-visible) .cover > div {
+  transform: scale(1.045);
+}
+.project h3 {
+  font-size: clamp(1.68rem, 2.3vw, 2.02rem);
+  margin: 1.4rem 0 0.7rem;
+  letter-spacing: -0.04em;
+}
+.project p {
+  font-size: 1.045rem;
+  line-height: 1.53;
+  color: var(--text);
+  text-wrap: pretty;
+  margin-bottom: 0.8rem;
+}
+.projectLinks {
+  gap: 1.5rem;
+  margin-top: auto;
+  font-size: 0.96rem;
+  font-weight: 510;
+}
+.projectLinks a,
+.reading a,
+.studyMeta a,
+.skillList a,
+.nextStudy a,
+.prose .textLink {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #214ac952;
+}
+.projectLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+}
+:is(.projectLinks, .reading, .studyMeta, .skillList, .nextStudy, .prose) a:hover {
+  text-decoration-color: currentColor;
+}
+/* Personal notes */
+.sectionPad {
+  padding-block: clamp(3.5rem, 5.85vw, 5.5rem);
+  border-top: 1px solid var(--line);
+}
+.split {
+  display: grid;
+  grid-template-columns: 35% 1fr;
+  gap: 8%;
+}
+.split h2 {
+  letter-spacing: -0.054em;
+}
+.photograph {
+  width: 11.8rem;
+  transform: rotate(-4deg);
+  margin: 3.15rem 0 0 1.45rem;
+  background: white;
+  border: 1px solid #1a181614;
+  padding: 0.72rem 0.72rem 0.5rem;
+  box-shadow:
+    0 2px 3px #1414100c,
+    0 10px 26px #14141012;
+}
+.photograph::before {
+  content: '';
+  width: 43%;
+  height: 1.7rem;
+  position: absolute;
+  top: -0.6rem;
+  left: 27%;
+  background: #e7dfc4b0;
+  transform: rotate(-5deg);
+}
+.photograph img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: 50% 39%;
+  filter: grayscale(1);
+}
+.photograph figcaption {
+  font:
+    700 1.25rem/1.5 var(--hand),
+    cursive;
+  text-align: center;
+  color: var(--blue);
+  margin-top: 0.35rem;
+}
+.prose p + p,
+.reading p + p {
+  margin-top: 1em;
+}
+.prose .textLink {
+  margin-top: 0.55rem;
+}
+.education {
+  border-left: 2px solid var(--blue);
+  padding-left: 1rem;
+  margin-top: 2rem;
+}
+.education h3 {
+  font-weight: 570;
+  font-size: 1.14rem;
+}
+.education p {
+  color: var(--text);
+  margin-top: 0.16rem !important;
+}
+.lineTitle,
+.skillList summary,
+.step button,
+.nextStudy {
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+.lineTitle h3 {
+  font-size: 1.9rem;
+  letter-spacing: -0.04em;
+}
+.lineTitle :is(span, time) {
+  color: var(--muted);
+  font-size: 0.955rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.prose .role {
+  font-weight: 500;
+  color: var(--blue);
+  margin: 0.4rem 0 1.55rem;
+  font-size: 1.08rem;
+}
+.skillList details,
+.step,
+.awards > div {
+  border-bottom: 1px solid var(--line);
+}
+.skillList details:first-child,
+.awards > div:first-child {
+  margin-top: -0.9rem;
+}
+.skillList summary,
+.step button {
+  width: 100%;
+  font-size: 1.15rem;
+  font-weight: 510;
+  letter-spacing: -0.022em;
+  min-height: 4.05rem;
+  text-align: left;
+}
+.skillList summary::-webkit-details-marker {
+  display: none;
+}
+.skillList details[open] svg {
+  transform: rotate(45deg);
+}
+.skillList p,
+.awards p {
+  color: var(--text);
+  font-size: 1.07rem;
+  line-height: 1.6;
+}
+.skillList a {
+  display: inline-block;
+  font-size: 1rem;
+  margin: 0.85rem 0 1.5rem;
+}
+.awards > div {
+  padding: 1.35rem 0;
+}
+.awards h3 {
+  font-size: 1.5rem;
+}
+.awards p {
+  margin-top: 0.5rem;
+}
+.contactDetails > p {
+  margin: 1.2rem 0;
+  max-width: 21em;
+}
+.contactDetails > div:not(.socials),
+.copyButton {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+}
+.contactDetails > div:not(.socials) a {
+  font-size: 1.08rem;
+  color: var(--blue);
+}
+.copyButton {
+  justify-content: center;
+  width: 44px;
+  color: var(--muted);
+}
+.contactDetails .socials {
+  margin-top: 1rem;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.91rem;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+/* Project pages */
+.studyHero {
+  display: grid;
+  grid-template-columns: 1fr 46%;
+  gap: 6%;
+  align-items: center;
+  padding-block: clamp(3rem, 6vw, 6rem);
+  border-bottom: 1px solid var(--line);
+}
+.studyMeta {
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+.studyHero h1 {
+  margin: 1.4rem 0 1rem;
+  font-size: clamp(2.8rem, 4.8vw, 4.1rem);
+}
+.studyLinks {
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.8rem;
+}
+.reading {
+  width: min(100%, 44.5rem);
+  margin: clamp(3rem, 5vw, 5rem) auto;
+}
+.reading h2 {
+  font-size: clamp(2rem, 3.2vw, 2.6rem);
+  margin-bottom: 1.7rem;
+  text-wrap: balance;
+}
+.reading section {
+  margin-top: 2.65rem;
+}
+.reading h3 {
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.7rem;
+}
+.reading p {
+  line-height: 1.7;
+}
+.demoView {
+  margin: 3rem 0;
+}
+.demoView img {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.demoView figcaption,
+.reading .stack {
+  font-size: 1rem;
+  color: var(--muted);
+  margin-top: 1rem;
+}
+.step h3 {
+  margin: 0;
+  font-family: var(--sans), sans-serif;
+}
+.step p {
+  font-size: 1.08rem;
+  padding-bottom: 1.2rem;
+}
+.nextStudy {
+  padding: 2.8rem 0;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+@media (max-width: 1100px) {
+  :root {
+    --pad: 5.5vw;
+    --header: 5.3rem;
+  }
+  .intro h1 {
+    font-size: 5.65vw;
+    margin-bottom: 1.8rem;
+  }
+  .intro p {
+    font-size: 1.1rem;
+  }
+  .opening {
+    gap: 2.5%;
+  }
+  .intro .socials {
+    margin-top: 1rem;
+    gap: 1.25rem;
+  }
+  .split {
+    grid-template-columns: 34% 1fr;
+    gap: 6%;
+  }
+  .project p {
+    font-size: 1rem;
+  }
+  .projectLinks {
+    gap: 1.15rem;
+  }
+  .project h3 {
+    font-size: 1.67rem;
+  }
+}
+@media (max-width: 940px) {
+  .mark {
+    font-size: 1.95rem;
+  }
+  .desktopNav {
+    font-size: 0.95rem;
+    gap: 1.2rem;
+  }
+  .intro p {
+    font-size: 1.04rem;
+  }
+  .intro .socials {
+    font-size: 0.95rem;
+    gap: 1.1rem;
+  }
+  .intro .socials a {
+    gap: 0.36rem;
+  }
+  .intro .socials svg {
+    width: 18px;
+  }
+  .opening {
+    padding-block: 2.85rem 3.8rem;
+  }
+  .projectLinks {
+    font-size: 0.9rem;
+    gap: 0.95rem;
+  }
+  .workList {
+    gap: 1.15rem;
+  }
+  .split {
+    grid-template-columns: 31% 1fr;
+    gap: 7%;
+  }
+  .split#contact {
+    grid-template-columns: 39% 1fr;
+    gap: 5%;
+  }
+  .contactDetails > div:not(.socials) a {
+    font-size: 1rem;
+  }
+  .studyHero {
+    gap: 3%;
+    grid-template-columns: 1fr 44%;
+  }
+}
+@media (max-width: 799px) {
+  :root {
+    --pad: 6.3vw;
+    --header: 4.75rem;
+  }
+  .desktopNav {
+    display: none;
+  }
+  .menuToggle {
+    display: flex;
+    margin-right: -0.65rem;
+  }
+  .headActions {
+    gap: 0.65rem;
+  }
+  .navResume {
+    padding: 0.48rem 0.88rem;
+    min-height: 40px;
+    font-size: 0.925rem;
+    border-radius: 0.42rem;
+  }
+  .opening,
+  .studyHero {
+    grid-template-columns: 100%;
+    gap: 2.3rem;
+  }
+  .opening {
+    padding-block: 2rem 3.55rem;
+  }
+  .intro h1 {
+    font-size: clamp(2.65rem, 10.95vw, 4.2rem);
+    margin-bottom: 1.7rem;
+  }
+  .intro p {
+    font-size: 1.12rem;
+    line-height: 1.55;
+    max-width: 34rem;
+  }
+  .intro p + p {
+    margin-top: 0.82rem;
+  }
+  .portrait {
+    width: min(95%, 25rem);
+    justify-self: center;
+  }
+  .intro .socials {
+    gap: 1.6rem;
+    font-size: 1.02rem;
+    margin-top: 1rem;
+  }
+  .intro .socials svg {
+    width: 20px;
+  }
+  .workHead {
+    gap: 1rem;
+    margin-bottom: 1.55rem;
+  }
+  .workHead button {
+    font-size: 0.94rem;
+  }
+  .workList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 2.25rem;
+  }
+  .split,
+  .split#contact {
+    grid-template-columns: 100%;
+    gap: 2.2rem;
+  }
+  #about > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .photograph {
+    width: 7.4rem;
+    flex-shrink: 0;
+    margin: 0 0.5rem 0 0;
+    padding: 0.42rem;
+  }
+  .photograph figcaption {
+    font-size: 1rem;
+    margin: 0.3rem 0 0;
+  }
+  .photograph::before {
+    height: 1.1rem;
+  }
+  .project h3 {
+    font-size: 1.75rem;
+  }
+  .projectLinks {
+    font-size: 1rem;
+    gap: 1.55rem;
+  }
+  .project p {
+    font-size: 1.055rem;
+  }
+  .contactDetails > p {
+    max-width: 27em;
+  }
+  .footer {
+    padding-bottom: 1.6rem;
+  }
+  .studyHero {
+    padding-block: 2.4rem 2.65rem;
+  }
+  .studyHero h1 {
+    font-size: clamp(2.7rem, 10.7vw, 4.5rem);
+  }
+  .studyHero p,
+  .prose > p,
+  .reading p,
+  .contactDetails > p,
+  .skillList p,
+  .awards p {
+    font-size: 1.085rem;
+  }
+}
+@media (max-width: 600px) {
+  :root {
+    --pad: 6vw;
+    --header: 4.5rem;
+  }
+  .mark {
+    font-size: 1.78rem;
+  }
+  .opening {
+    gap: 1.65rem;
+    padding-block: 1.95rem 3rem;
+  }
+  .intro h1 {
+    font-size: 11.1vw;
+    letter-spacing: -0.058em;
+  }
+  .intro p {
+    font-size: 1.055rem;
+    line-height: 1.52;
+  }
+  .intro .socials {
+    gap: clamp(1rem, 5.1vw, 1.7rem);
+    font-size: 0.97rem;
+  }
+  .portrait {
+    width: min(92%, 23rem);
+  }
+  .workList {
+    grid-template-columns: 100%;
+    gap: 2.05rem;
+  }
+  .cover {
+    border-radius: 0.5rem;
+  }
+  .workHead {
+    gap: 0.85rem;
+    margin-bottom: 1.35rem;
+  }
+  .workHead button {
+    font-size: 0.91rem;
+    gap: 0.38rem;
+  }
+  .workHead h2 {
+    font-size: clamp(1.85rem, 7.9vw, 2.28rem);
+  }
+  .workHead .rule {
+    margin-left: 0.65rem;
+  }
+  .project h3 {
+    margin-top: 1.08rem;
+    margin-bottom: 0.52rem;
+    font-size: 1.92rem;
+  }
+  .project p {
+    margin-bottom: 0.32rem;
+  }
+  .search,
+  .search input {
+    width: 100%;
+  }
+  .filters:not([hidden]) {
+    gap: 0.4rem;
+  }
+  .work,
+  .sectionPad {
+    padding-bottom: 3rem;
+  }
+  .sectionPad {
+    padding-top: 3rem;
+  }
+  .split,
+  .split#contact {
+    gap: 1.65rem;
+  }
+  .lineTitle {
+    align-items: baseline;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .lineTitle :is(span, time) {
+    font-size: 0.91rem;
+  }
+  .skillList summary {
+    font-size: 1.08rem;
+  }
+  .awards h3 {
+    font-size: 1.3rem;
+  }
+  .awards > div {
+    padding-block: 1.25rem;
+  }
+  .contactDetails > div:not(.socials) a {
+    font-size: 1.04rem;
+  }
+  .studyLinks {
+    gap: 1rem;
+  }
+  .reading h3 {
+    font-size: 1.55rem;
+  }
+  .reading .stack {
+    font-size: 0.97rem;
+  }
+  .nextStudy {
+    font-size: 0.96rem;
+    padding-block: 2.2rem;
+  }
+}
+@media (max-width: 375px) {
+  .mark {
+    font-size: 1.53rem;
+  }
+  .navResume {
+    font-size: 0.88rem;
+    padding-inline: 0.65rem;
+    gap: 0.4rem;
+  }
+  .headActions {
+    gap: 0.4rem;
+  }
+  .intro .socials {
+    gap: 0.77rem;
+    font-size: 0.895rem;
+  }
+  .intro .socials svg {
+    width: 17px;
+  }
+  .workHead .rule {
+    margin-left: 0.38rem;
+    background: none;
+  }
+  .workHead button {
+    gap: 0.21rem;
+  }
+  .workHead h2 {
+    font-size: 1.68rem;
+  }
+  .photograph {
+    width: 6.1rem;
+  }
+  .photograph figcaption {
+    font-size: 0.83rem;
+  }
+  .contactDetails > div:not(.socials) a {
+    font-size: 0.98rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,70 +1,50 @@
-# 🚀 Krishna Joshi — Software Development Engineer & GenAI Systems
+# Krishna Joshi · Portfolio
 
-A premier, high-performance developer portfolio built with modern web standards, featuring an interactive Unix-style developer CLI, Cmd+K command palette, in-browser PDF resume viewer, system architecture explorer modals, and alignment with the latest official resume.
+This Next.js project serves the homepage and three project pages using React, TypeScript and Tailwind CSS. All illustrations, typefaces, screenshots and résumé files are local.
 
----
+## Run the project
 
-## 🌟 Key Developer Features
+Use Node.js 22.13 or later. In the folder containing package.json, run
 
-### 💻 SDE & GenAI Profile Alignment
-- **Delhi Technological University (DTU)** — B.Tech Computer Science & Engineering (2024–2028), CGPA: 7.84, Roll: 2K24/CS/250.
-- **Production Webdesino Internship** — 4 high-impact production deliverables: Legal Services CMS (100+ inquiries), Global B2B/B2C E-Commerce (180+ countries), Employee Workflow Portal (30% time reduction), and 5+ enterprise client dashboards.
-- **Flagship Engineering Projects**:
-  1. **GramAI** — Voice-to-Triage Multimodal GenAI Pipeline for ASHA Workers (Whisper Large v3, Llama 3.3 70B, Groq API <1.2s, FastAPI, Pandas, React).
-  2. **Ledger Copilot** — AI Settlement Reconciliation Agent (Next.js, TypeScript, Supabase, Gemini API function calling, 79%+ match rate over 130+ records, 60+ passing tests).
-  3. **Smart Waste Bin System** — Bare-metal C++ HTTP server with raw TCP sockets, 6 custom REST endpoints, zero external frameworks.
-  4. **Enterprise Legal CMS Platform** (Webdesino).
-  5. **Global E-Commerce Engine** (Webdesino — 180+ countries).
-  6. **Infinity Cars Platform** (Clever Harvey Industry Project).
-- **Prestigious Honors & Awards**:
-  - **McKinsey.Org Forward Scholar '26**
-  - **Smart India Hackathon 2025** (Internal Round Winner & National Finalist)
-  - **Dell Aspire Scholar 2024** (Dell Scholar Cohort)
-  - **Infinity Cars Industry Project (Clever Harvey)**
-
----
-
-## 🛠️ High-Tech Tools & Interactive Features
-
-1. **Developer Command Palette (`Cmd+K` / `Ctrl+K`)**:
-   - Quick spotlight navigation between sections, direct links to GitHub, LinkedIn, email copying, resume preview, and terminal launch.
-2. **Interactive Developer Terminal / CLI (Press `T` or click `CLI`)**:
-   - Built-in terminal emulator with commands: `help`, `whoami`, `projects`, `skills`, `experience`, `awards`, `cat resume`, `contact`, `clear`, `exit`.
-   - Command history navigation (`↑` / `↓`) and quick-action chips.
-3. **In-Browser PDF Resume Viewer Modal (Press `R` or click `Resume`)**:
-   - High-definition embedded viewer for `Krishna_Joshi_Resume.pdf` with direct download and open-in-new-tab actions.
-4. **Interactive System Architecture Deep-Dive Modals**:
-   - Visual data pipeline flowcharts, engineering tradeoffs, and validation metrics for GramAI, Ledger Copilot, and the C++ HTTP server.
-5. **Real-Time Project Matrix & Search Bar**:
-   - Instant search across projects by tech tags (e.g., `Whisper`, `C++`, `Next.js`, `Supabase`) and category pills.
-6. **Toast Notification System**:
-   - Non-blocking, accessible feedback for clipboard actions, form dispatches, and command responses.
-7. **Production Performance**:
-   - Zero external runtime bundle dependencies, 100/100 Lighthouse performance, instant loading on GitHub Pages or Vercel.
-
----
-
-## 🚀 Quick Start
-
-### Direct File Open
-Simply double-click `index.html` in any modern web browser.
-
-### Local HTTP Server
-```bash
-# Python 3
-python -m http.server 8000
-
-# Node.js
-npx serve
+```sh
+npm ci
+npm run dev
 ```
-Then visit `http://localhost:8000`.
 
----
+Open the local address printed by Next.js, usually http://localhost:3000.
 
-## 📬 Contact & Coordinates
+## Static hosting
 
-- **Email**: [joshikrishna2125@gmail.com](mailto:joshikrishna2125@gmail.com)
-- **Phone**: +91 9911849809
-- **GitHub**: [github.com/krishna-dtu](https://github.com/krishna-dtu)
-- **LinkedIn**: [linkedin.com/in/krishna-joshi-dtu](https://linkedin.com/in/krishna-joshi-dtu)
-- **Location**: Delhi, India • Delhi Technological University (DTU)
+Run `npm run build` to generate the site in `out/`. The download also includes a prebuilt copy in that folder. Upload its contents to the root of a static host that supports directory indexes. Keep the `_next/` folder.
+
+To preview the prebuilt site on Windows with Python installed, run `py -m http.server 8080 --directory out` from the project root and open http://localhost:8080. On macOS or Linux use `python3` in place of `py`. Opening the HTML through the file manager skips the web server that resolves the asset and project URLs.
+
+## Contact form
+
+In the static site, **Open email draft** opens a visitor’s mail app with their message ready to send. The visitor can also copy the displayed address. The site stores no messages.
+
+For optional server delivery, copy `.env.example` to `.env.local`. Set `RESEND_API_KEY` and a verified sender address in `CONTACT_FROM`. Set `CONTACT_ORIGIN` if you want to restrict requests to a specific origin. Keep these values on the server. Run `npm run build:server` followed by `npm start`. The server uses the contact API only when the mail settings are present at build time and runtime.
+
+## Editing the site
+
+| File | Contents |
+| --- | --- |
+| app/page.tsx | Introduction, about section, experience and contact |
+| data/profile.ts | Contact links, dates, internship, skills and awards |
+| data/projects.ts | Project notes, measurements, stack, demo and source links |
+| components/Work.tsx | Project index and filters |
+| app/work/[slug]/page.tsx | Project page template |
+| app/globals.css | Colours, type, layout and breakpoints |
+| app/controls.css | Forms, mobile navigation and dialogs |
+| public/desk-oat.webp | Portrait illustration |
+| public/work/prints.webp | Three project covers in one vertical strip |
+| public/Krishna_Joshi_Resume.pdf | Document visitors download |
+| public/resume-page.webp | Preview rendered from the same PDF |
+
+After a résumé edit, replace the PDF and its matching preview, then update the PDF checksum in `tests/portfolio.test.ts`. Keep the preview dimensions in `components/SiteShell.tsx` in sync. Rebuild before deploying.
+
+## Checks
+
+Run `npm test` for the project and contact tests. Use `npm run typecheck` to check TypeScript. Run `npm run build` before deploying static changes.
+
+The Ledger Copilot demo uses sample records and a mock assistant. Strata Dispatch simulates its vehicles and sensor data. GramAI is an academic prototype for human review.
